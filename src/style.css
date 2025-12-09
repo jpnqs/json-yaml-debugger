@@ -16,7 +16,8 @@
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   margin: 0;
   height: 100%;
 }
@@ -26,7 +27,7 @@ body {
   overflow: hidden; /* ✅ prevent double scrolling */
   background: radial-gradient(circle at top, #151b36, var(--bg));
   color: var(--text);
-  font-family: Inter, system-ui, -apple-system, sans-serif;
+  font-family: "Roboto", Inter, system-ui, -apple-system, sans-serif;
 }
 
 /* ---------- LEFT PANEL ---------- */
@@ -39,7 +40,7 @@ textarea {
   border-right: 1px solid var(--border);
   padding: 16px;
   color: var(--text);
-  font-family: "JetBrains Mono", monospace;
+  font-family: "Fira Code", monospace;
   font-size: 14px;
   resize: none;
   outline: none;
@@ -129,7 +130,7 @@ button:focus-visible {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 7px 8px;
-  font-family: "JetBrains Mono", monospace;
+  font-family: "Fira Code", monospace;
   font-size: 13px;
 }
 
@@ -166,7 +167,7 @@ button:focus-visible {
   flex: 1;
   overflow-y: auto;
   padding: 14px;
-  font-family: "JetBrains Mono", monospace;
+  font-family: "Fira Code", monospace;
   font-size: 13px;
 }
 
@@ -192,14 +193,14 @@ button:focus-visible {
 }
 
 .leaf {
-  margin-left: 28px;
-  padding: 2px 0;
+  margin-left: 15px;
+  padding: 0px 0;
   color: var(--value);
 }
 
 .error {
   color: var(--error);
-  font-family: "JetBrains Mono", monospace;
+  font-family: "Fira Code", monospace;
 }
 
 /* ---------- SCROLLBARS ---------- */
@@ -221,4 +222,139 @@ textarea::-webkit-scrollbar-track,
 .tree::-webkit-scrollbar-track,
 #watches::-webkit-scrollbar-track {
   background: transparent;
+}
+
+.github-link {
+  position: absolute;
+  width: 3.5rem;
+  right: 1rem;
+  bottom: 1rem;
+  transition: 0.3s ease-out;
+}
+
+.github-link:hover {
+  width: 4rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+}
+
+.tree-context-menu {
+  position: absolute;
+  background: #12172a;
+  border: 1px solid #222848;
+  border-radius: 8px;
+  padding: 4px;
+  z-index: 9999;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.tree-context-menu button {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  color: #e6e9ff;
+  padding: 6px 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tree-context-menu button:hover {
+  background: rgba(108, 204, 255, 0.15);
+}
+
+.tree-header:focus,
+.leaf:focus {
+  outline: none;
+  background: rgba(108, 204, 255, 0.15);
+  border-radius: 4px;
+}
+
+#split-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+#left-panel {
+  display: flex;
+  flex-direction: column;
+  width: 40%;
+  min-width: 260px;
+  transition: width 0.25s ease;
+  overflow: hidden;
+}
+#left-panel textarea {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  resize: none;
+
+  box-sizing: border-box;
+}
+
+#left-panel.collapsed {
+  width: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#divider {
+  width: 10px;
+  background: #1c2236;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#right-panel {
+  flex: 1;
+  overflow: hidden;
+}
+
+#toggle-left {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+
+  background: #2f3651; /* solid bg */
+  color: #ffffff; /* arrow color */
+
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#toggle-left:hover {
+  background: #3f4766;
+  transform: translateX(-50%) scale(1.08);
+}
+
+#toggle-left:active {
+  background: #556090;
+  transform: translateX(-50%) scale(0.95);
+}
+
+#divider {
+  width: 2px;
+  background: #1c2236;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#beautify {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
 }
