@@ -1,35 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<title>JSON / YAML Debugger</title>
-<script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
-<link rel="stylesheet" href="src/style.css">
-<link rel="shortcut icon" href="assets/icon.svg" type="image/x-icon">
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>JSON / YAML Debugger</title>
 
-<body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-<textarea id="input" placeholder="Paste JSON or YAML here"></textarea>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
 
-<div class="right">
-  <div class="watch-panel">
-    <header>
-      <h2>Watch paths</h2>
-      <button onclick="addWatch()">＋ Add</button>
-    </header>
-    <div id="watches"></div>
-  </div>
+    <!-- YAML parser -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"
+      defer
+    ></script>
 
-  <div class="tree-controls">
-    <button onclick="expandAll()">Expand all</button>
-    <button onclick="collapseAll()">Collapse all</button>
-  </div>
+    <link rel="stylesheet" href="src/style.css" />
+    <link rel="shortcut icon" href="assets/icon.svg" type="image/x-icon" />
+  </head>
 
-  <div id="tree" class="tree"></div>
-</div>
+  <body>
+    <!-- ✅ SPLIT CONTAINER -->
+    <div id="split-container">
 
-<script src="src/main.js"></script>
+      <!-- ✅ LEFT PANEL (INPUT) -->
+      <div id="left-panel">
+        <textarea
+          id="input"
+          placeholder="Paste JSON or YAML / XML here"
+        ></textarea>
+      </div>
 
-</body>
+      <!-- ✅ DIVIDER WITH TOGGLE BUTTON -->
+      <div id="divider">
+        <button
+          id="toggle-left"
+          title="Hide / show input panel"
+          aria-label="Toggle input panel"
+        >
+          ⮜
+        </button>
+      </div>
+
+      <!-- ✅ RIGHT PANEL -->
+      <div id="right-panel">
+        <div class="watch-panel">
+          <header>
+            <h2>Watch paths</h2>
+            <button onclick="addWatch()">＋ Add</button>
+          </header>
+          <div id="watches"></div>
+        </div>
+
+        <div class="tree-controls">
+          <button onclick="expandAll()">Expand all</button>
+          <button onclick="collapseAll()">Collapse all</button>
+        </div>
+
+        <div id="tree" class="tree"></div>
+      </div>
+
+    </div>
+
+    <button id="beautify" onclick="beautifyInput()" title="Beautify">{ }</button>
+
+    <!-- ✅ GITHUB ICON -->
+    <img
+      src="assets/icon.svg"
+      class="github-link"
+      title="Go to Github!"
+      onclick="goToGithub()"
+    />
+
+    <!-- MAIN SCRIPT -->
+    <script src="src/main.js"></script>
+  </body>
 </html>
